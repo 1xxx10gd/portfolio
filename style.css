@@ -225,3 +225,27 @@ dialog::backdrop { background: #000c; }
   .cover .intro { max-width:18em; }
   .cover { background-position:56% center; }
 }
+
+.logo {display:flex;align-items:center;justify-content:center;line-height:1;letter-spacing:-.04em;padding:0}
+.close {display:grid;place-items:center;padding:0;position:relative}
+.close::before,.close::after {content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.close::after {transform:translate(-50%,-50%) rotate(-45deg)}
+.cover {box-shadow:inset 0 -1px #ffffff12}
+.cover h1 {letter-spacing:-.025em}
+.work-link {display:inline-flex;align-items:center;padding:11px 20px;background:#ffc181;color:#20170f;border:0;border-radius:4px;font-weight:600}
+.work-link:hover {background:#ffe0bd;color:#10100f}
+.still {border-radius:5px}
+.project-content h3 {font-weight:600}
+.contact-link {position:relative;isolation:isolate;overflow:hidden;display:flex;width:100%;max-width:430px;min-height:152px;background:radial-gradient(ellipse at 10% 110%,#163b60,transparent 58%),linear-gradient(115deg,#090b1a,#231340);border:1px solid #494166;border-radius:12px;padding:24px;gap:22px;color:white}
+.contact-link canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.orbit {position:relative;display:grid;place-items:center;flex:none;width:78px;height:78px;border-radius:50%;background:#030408;box-shadow:0 0 18px #76adff70}
+.orbit img {width:52px;border-radius:50%}
+.orbit:before,.orbit:after {content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(transparent,#80ebff,white,transparent 36%,#9175ff,transparent 70%,#66caff,transparent);mask:radial-gradient(closest-side,transparent 91%,black 95%,transparent);animation:spin 5s linear infinite}
+.orbit:after {inset:-6px -2px;animation:spin 3s linear infinite reverse;opacity:.65}
+@keyframes spin {to{transform:rotate(360deg)}}
+.identity {display:grid;text-shadow:0 1px 5px black}
+.identity b {font-size:24px;color:white}
+.identity small {font-size:14px;color:#dedfff}
+.contact-link:hover {border-color:#9bbaff}
+@media(max-width:420px){.contact-link{padding:17px;gap:17px}.orbit{width:64px;height:64px}.identity small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.orbit:after,.orbit:before{animation:none}}
