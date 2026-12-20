@@ -6,10 +6,10 @@
   <meta name="description" content="Портфолио R1xxx10. Разработка игровых систем и скриптов для Roblox Studio на Luau.">
   <meta name="theme-color" content="#111316">
   <title>R1xxx10 — Портфолио разработчика Roblox</title>
-  <link rel="stylesheet" href="style.css?v=5.1">
-  <link rel="stylesheet" href="syntax.css?v=5.1">
-  <script defer src="data.js?v=5.1"></script>
-  <script defer src="app.js?v=5.1"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="syntax.css?v=6">
+  <script defer src="data.js?v=6"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <header class="site-header">
@@ -25,54 +25,31 @@
   </header>
 
   <main id="home">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-title">
-        <p class="role">Портфолио / Roblox Studio</p>
+    <section class="cover" aria-labelledby="hero-title">
+      <div class="wrap cover-inner">
+        <p>Roblox Studio &nbsp;/&nbsp; Luau</p>
         <h1 id="hero-title">R1xxx<span>10</span></h1>
-        <h2 class="hero-position">Roblox Scripter</h2>
-        <p class="lead">Разработка игровой логики на Luau, клиентских и серверных систем для Roblox.</p>
-        <div class="hero-actions">
-          <a class="primary" href="#projects">Проекты <span aria-hidden="true">↓</span></a>
-          <a class="secondary" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer">Связаться <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="intro">Пишу скрипты для хоррор-игр в Roblox.</p>
+        <a class="work-link" href="#projects">Смотреть проекты ↓</a>
+        <button id="scene" data-project="LowerRooms">Нижние комнаты ↗</button>
       </div>
-      <figure class="hero-figure">
-        <img src="assets/LowerRooms/05_GeneratedRoom.jpg" alt="Интерьер сгенерированной комнаты в Roblox">
-        <figcaption><span>Нижние комнаты</span><span>Игровой кадр</span></figcaption>
-      </figure>
     </section>
-
     <div class="wrap content">
       <section id="projects">
-        <div class="section-head"><h2>Проекты</h2><p>Roblox Studio / Luau</p></div>
+        <div class="section-head"><h2>Проекты</h2></div>
         <div id="project-grid" class="project-grid"></div>
       </section>
 
       <section id="about">
         <div class="section-head"><h2>Обо мне</h2></div>
-        <div class="about">
-          <div class="about-profile">
-            <h3>Разработчик Roblox Studio</h3>
-            <p>Разрабатываю собственные игры на Roblox. Основное направление — скриптинг на Luau: создание игровых механик, настройка взаимодействия между клиентом и сервером, разработка интерфейсов.</p>
-            <p>Работаю с поведением NPC, интерактивными объектами, логикой игровых раундов и сохранением прогресса. Провожу тестирование механик в Roblox Studio и исправляю выявленные ошибки.</p>
-            <div class="about-contact">
-              <h4>Контакт</h4>
-              <a class="contact-link" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
-            </div>
+        <div class="bio">
+          <div>
+            <p>Я R1xxx10, скриптер. В своих играх отвечаю за поведение монстров, генерацию комнат и то, как игрок взаимодействует с предметами.</p>
+            <p>Часть работы связана с камерой и звуком. Например, в 1 Day at Scary Home я привязал субтитры к записи на радио. Если игрок прерывает передачу, текст тоже исчезает.</p>
           </div>
-          <div class="skills-panel">
-            <h3>Технические навыки</h3>
-            <dl class="skills">
-              <div><dt>Luau</dt><dd>Функции, таблицы, модули, обработка событий, асинхронные задачи.</dd></div>
-              <div><dt>Клиент и сервер</dt><dd>RemoteEvents, RemoteFunctions, BindableEvents, репликация атрибутов, проверка действий игрока на сервере.</dd></div>
-              <div><dt>Поведение NPC</dt><dd>PathfindingService, Raycast, поиск маршрутов, патрулирование, отслеживание игрока.</dd></div>
-              <div><dt>Генерация уровней</dt><dd>Выбор шаблонов помещений, исключение повторов, взаимодействие с дверями.</dd></div>
-              <div><dt>Игровые системы</dt><dd>Инвентарь, предметы, укрытия, таймеры, логика игровых раундов.</dd></div>
-              <div><dt>Интерфейсы</dt><dd>ScreenGui, TweenService, управление камерой, адаптация под мобильные устройства.</dd></div>
-              <div><dt>Сохранение данных</dt><dd>DataStoreService, сохранение достижений и условий открытия режимов.</dd></div>
-              <div><dt>Звук и кат-сцены</dt><dd>Сценарные события, радиопередачи, синхронизация субтитров и анимаций.</dd></div>
-              <div><dt>Тестирование</dt><dd>Play Test в Roblox Studio, проверка сценариев, поиск и исправление ошибок.</dd></div>
-            </dl>
+          <div class="contact"><h3>Связаться со мной</h3>
+            <p>Предпочитаю переписку. Если у вас есть задача, пришлите описание механики и пример того, как она должна работать.</p>
+            <a class="contact-link" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer">Написать в Discord ↗</a>
           </div>
         </div>
       </section>
@@ -100,7 +77,7 @@
       </section>
     </div>
   </main>
-  <footer class="wrap"><span>R1xxx10 / Roblox Scripter</span><a href="#home">В начало ↑</a></footer>
+  <footer class="wrap"><span>R1xxx10</span><a href="#home">В начало ↑</a></footer>
   <dialog id="project-dialog" aria-labelledby="detail-title">
     <div class="dialog-body">
       <div class="dialog-top">

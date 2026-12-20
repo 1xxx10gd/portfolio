@@ -9,13 +9,11 @@ const dialog = $('#project-dialog');
 
 $('#project-grid').innerHTML = projects.map(project => `
   <article class="project">
-    <img class="project-cover" src="${project.hero}" alt="${esc(project.title)}" loading="lazy">
+    <button class="still" data-project="${project.id}" aria-label="Открыть галерею — ${esc(project.title)}"><img class="project-cover" src="${project.hero}" alt="" loading="lazy"></button>
     <div class="project-content">
-      <p class="genre">${esc(project.genre)}</p>
       <h3>${esc(project.title)}</h3>
       <p class="desc">${esc(project.desc)}</p>
-      <div class="tags">${project.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div>
-      <button class="project-button" data-project="${project.id}">Подробнее <span>${project.images.length} кадров</span></button>
+      <button class="project-button" data-project="${project.id}">Галерея и код <span aria-hidden="true">↗</span></button>
     </div>
   </article>
 `).join('');
