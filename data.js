@@ -2,38 +2,38 @@ const projects = [
   {
     "id": "OneDayAtScaryHome",
     "title": "1 Day at Scary Home",
-    "genre": "Выживание в зимнем доме",
+    "genre": "Хоррор · выживание",
     "hero": "assets/OneDayAtScaryHome/02_WinterExterior.jpg",
-    "desc": "Сценарии раунда, поведение существа и взаимодействие с домом.",
+    "desc": "Логика игрового раунда, управление NPC, взаимодействие с окружением и постановочные сцены. Реализованы радиопередачи с синхронизацией субтитров.",
     "tags": [
-      "Маршрутизация NPC",
-      "События сервера",
-      "Радио и субтитры"
+      "Поведение NPC",
+      "События раунда",
+      "Звук и субтитры"
     ],
     "images": [
       {
         "src": "assets/OneDayAtScaryHome/01_Arrival.jpg",
-        "caption": "Вступительная сцена приезда грузовика",
+        "caption": "Вступительная сцена",
         "kind": "game"
       },
       {
         "src": "assets/OneDayAtScaryHome/02_WinterExterior.jpg",
-        "caption": "Персонаж после прибытия и сценарная цель входа в дом",
+        "caption": "Зимняя локация",
         "kind": "game"
       },
       {
         "src": "assets/OneDayAtScaryHome/03_HouseApproach.jpg",
-        "caption": "Подход к входной двери перед сценой первого входа",
+        "caption": "Вход в дом",
         "kind": "game"
       },
       {
         "src": "assets/OneDayAtScaryHome/04_EntryHall.jpg",
-        "caption": "Дом после первого входа. Цель переключилась на радио",
+        "caption": "Интерьер дома",
         "kind": "game"
       },
       {
         "src": "assets/OneDayAtScaryHome/05_RadioBroadcast.jpg",
-        "caption": "Активный индикатор радио и реплика диктора",
+        "caption": "Радиопередача",
         "kind": "game"
       }
     ],
@@ -67,9 +67,9 @@ const projects = [
   {
     "id": "LowerRooms",
     "title": "Нижние комнаты",
-    "genre": "Подземные помещения",
+    "genre": "Хоррор · генерация уровней",
     "hero": "assets/LowerRooms/05_GeneratedRoom.jpg",
-    "desc": "Генерация комнат, взаимодействие с дверями и предметами, укрытия.",
+    "desc": "Генерация помещений без частых повторов, взаимодействие с дверями и предметами. Система инвентаря, укрытия с таймером и клиентское управление камерой.",
     "tags": [
       "Генерация комнат",
       "Инвентарь",
@@ -78,42 +78,42 @@ const projects = [
     "images": [
       {
         "src": "assets/LowerRooms/01_Lobby.jpg",
-        "caption": "Стартовое помещение и первая запертая дверь",
+        "caption": "Стартовое помещение",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/02_EquippedKey.jpg",
-        "caption": "Ключ в руке и слот инвентаря",
+        "caption": "Ключ и инвентарь",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/03_BarricadedDoor.jpg",
-        "caption": "Подготовка к снятию лент перед использованием ключа",
+        "caption": "Заблокированная дверь",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/04_Passage.jpg",
-        "caption": "Открытый проход в первую комнату после лент и ключа",
+        "caption": "Открытая дверь",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/05_GeneratedRoom.jpg",
-        "caption": "Интерьер первой подключённой комнаты и подсвеченное укрытие",
+        "caption": "Сгенерированная комната",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/06_Locker.jpg",
-        "caption": "Подсветка шкафа перед входом",
+        "caption": "Шкаф для укрытия",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/07_InsideLocker.jpg",
-        "caption": "Вид из шкафа через щель и подсказка выхода",
+        "caption": "Вид из укрытия",
         "kind": "game"
       },
       {
         "src": "assets/LowerRooms/08_VendingMachine.jpg",
-        "caption": "Камера у открытого интерфейса автомата с предметами",
+        "caption": "Торговый автомат",
         "kind": "game"
       }
     ],
@@ -153,38 +153,38 @@ const projects = [
   {
     "id": "LightInRoom",
     "title": "Свет в комнате",
-    "genre": "Психологический хоррор",
+    "genre": "Хоррор · несколько режимов",
     "hero": "assets/LightInRoom/04_RulesFolder.jpg",
-    "desc": "Режимы игры, прогресс концовок, интерфейс и патрулирование существа.",
+    "desc": "Логика игровых режимов, сохранение прогресса и архива концовок, построение маршрутов NPC с проверкой препятствий.",
     "tags": [
       "Pathfinding",
-      "Сохранение прогресса",
-      "Клиентский интерфейс"
+      "DataStore",
+      "Интерфейс"
     ],
     "images": [
       {
         "src": "assets/LightInRoom/01_Modes.jpg",
-        "caption": "Экран выбора трёх режимов и правил их открытия",
+        "caption": "Выбор игрового режима",
         "kind": "game"
       },
       {
         "src": "assets/LightInRoom/02_EndingsArchive.jpg",
-        "caption": "Архив с карточкой четвёртой концовки",
+        "caption": "Архив концовок",
         "kind": "game"
       },
       {
         "src": "assets/LightInRoom/03_Workwear.jpg",
-        "caption": "Рабочая форма после вступления, первые приборы и цель",
+        "caption": "Начало игрового раунда",
         "kind": "game"
       },
       {
         "src": "assets/LightInRoom/04_RulesFolder.jpg",
-        "caption": "Папка в комнате и подсказка взаимодействия",
+        "caption": "Папка с правилами",
         "kind": "game"
       },
       {
         "src": "assets/LightInRoom/05_Rules.jpg",
-        "caption": "Открытая памятка и переключение цели на выживание",
+        "caption": "Правила игры",
         "kind": "game"
       }
     ],
