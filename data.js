@@ -152,7 +152,7 @@ const projects = [
   },
   {
     "id": "LightInRoom",
-    "title": "Light in the Room",
+    "title": "Room light",
     "genre": "Хоррор · несколько режимов",
     "hero": "assets/LightInRoom/04_RulesFolder.jpg",
     "desc": "Я сделал архив концовок и связал его с выбором режима. Например, после обычной концовки открывается Blood Moon. Прогресс сохраняется между игровыми сессиями.",

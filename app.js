@@ -194,3 +194,19 @@ function animateProfile(card) {
   window.addEventListener('resize', refresh);
 }
 if (typeof window !== 'undefined') animateProfile($('.contact-link'));
+
+const shots = [projects[1], projects[2], projects[0]];
+let shot = 0;
+function switchShot(direction) {
+  shot = (shot + direction + shots.length) % shots.length;
+  const project = shots[shot];
+  const cover = $('.cover');
+  cover.style.setProperty('--shot', 'url("' + project.hero + '")');
+  $('#scene').dataset.project = project.id;
+  $('#scene').textContent = project.title + ' ↗';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cover.animate([{opacity: .65}, {opacity: 1}], {duration: 310});
+  }
+}
+$('#prev').onclick = () => switchShot(-1);
+$('#next').onclick = () => switchShot(1);

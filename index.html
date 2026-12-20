@@ -265,14 +265,36 @@ dialog::backdrop { background: #000c; }
 .syntax-builtin { color: #89c9e6; }
 .syntax-function { color: #a7c7f5; }
 .syntax-operator { color: #d0acd9; }
-.brand .logo{width:38px;height:38px;border-radius:50%;background:#07070b;border:1px solid #87829b;display:grid;place-items:center;overflow:hidden}.brand .logo img{display:block;width:34px;height:34px}.orbit img{width:86%;height:86%;object-fit:contain}@media(max-width:670px){.brand .logo{width:30px;height:30px}.brand .logo img{width:27px;height:27px}}</style>
-  <script defer src="data.js?v=7"></script>
-  <script defer src="app.js?v=7"></script>
+.brand .logo{width:38px;height:38px;border-radius:50%;background:#07070b;border:1px solid #87829b;display:grid;place-items:center;overflow:hidden}.brand .logo img{display:block;width:34px;height:34px}.orbit img{width:86%;height:86%;object-fit:contain}@media(max-width:670px){.brand .logo{width:30px;height:30px}.brand .logo img{width:27px;height:27px}}
+.brand .logo,.orbit {overflow:hidden;background:black}
+.brand .logo img,.orbit img {width:100%;height:100%;object-fit:cover;transform:scale(1.32);border-radius:0}
+.orbit {overflow:visible}
+.orbit img {clip-path:circle(37%);position:absolute}
+.brand .logo {display:block;border:1px solid #ffc18185}
+.cover {position:relative;isolation:isolate;background:#0d0d0c;overflow:hidden}
+.cover:before,.cover:after {content:"";position:absolute;inset:0;z-index:-1}
+.cover:before {background:var(--shot,url('assets/LowerRooms/05_GeneratedRoom.jpg')) center 53%/cover}
+.cover:after {background:linear-gradient(90deg,#090908f5 0%,#090908a6 39%,#09090816 82%),linear-gradient(0deg,#10100f,transparent 36%)}
+.cover-inner{min-height:clamp(490px,69vh,780px)}
+.cover h1{letter-spacing:-.055em}
+.reel {display:flex;align-items:center;gap:12px;position:absolute;right:0;bottom:32px}
+.reel button{width:42px;height:42px;display:grid;place-items:center;background:#10100f9c;border:1px solid #ffffff44;border-radius:50%;font:21px Arial;color:#fff;padding:0}
+.reel button:hover{border-color:var(--accent);color:var(--accent)}
+.reel #scene{position:static;width:auto;min-width:145px;color:#fff;border-radius:0}
+.project:nth-child(even) .still {order:2}
+.project .still {position:relative;border-radius:3px}
+.still:after {content:'↗';position:absolute;bottom:12px;right:12px;display:grid;place-items:center;background:#111b;color:white;width:36px;height:36px;border:1px solid #fff5;border-radius:50%}
+.project-content h3 {font-size:clamp(30px,3.2vw,46px);letter-spacing:-.045em}
+.contact-link {min-height:175px}
+@media(max-width:760px){.project:nth-child(even) .still{order:0}.reel{left:0;right:auto;bottom:18px}.cover-inner{min-height:480px}.cover:after{background:linear-gradient(0deg,#10100f,#0a090885 72%,#10100f33)}}
+</style>
+  <script defer src="data.js?v=8"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="wrap" aria-label="Основная навигация">
-      <a class="brand" href="#home" aria-label="R1xxx10, главная"><span class="logo"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a7a9be%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23a)%22%20d%3D%22M50%2014Q72%2012%2077%2037L74%2057%2068%2064%2067%2081%2057%2093%2050%2096%2043%2093%2033%2081%2032%2064%2026%2057%2023%2037Q28%2012%2050%2014%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M29%2043Q19%2018%2039%201Q31%2022%2043%2032L38%2038%2032%2035ZM71%2043Q81%2018%2061%201Q69%2022%2057%2032L62%2038%2068%2035Z%22%2F%3E%3Cpath%20fill%3D%22%239292aa%22%20d%3D%22M37%206Q24%2024%2034%2032L40%2033Q30%2024%2037%206M63%206Q76%2024%2066%2032L60%2033Q70%2024%2063%206M32%2054L42%2061%2032%2060%2028%2056ZM68%2054L58%2061%2068%2060%2072%2056Z%22%2F%3E%3Cpath%20fill%3D%22%23080810%22%20d%3D%22M30%2046Q39%2035%2046%2042Q46%2051%2035%2051Q30%2051%2030%2046M70%2046Q61%2035%2054%2042Q54%2051%2065%2051Q70%2051%2070%2046M50%2049L55%2058%2050%2056%2045%2058ZM35%2066Q50%2070%2065%2066L62%2079Q50%2088%2038%2079Z%22%2F%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M26%2045L33%2052%2046%2052%2044%2059%2030%2055ZM74%2045L67%2052%2054%2052%2056%2059%2070%2055ZM36%2064L43%2065%2040%2075ZM64%2064L57%2065%2060%2075ZM44%2066L49%2066%2047%2071ZM56%2066L51%2066%2053%2071ZM41%2083L43%2077%2046%2084ZM59%2083L57%2077%2054%2084ZM46%2089H54L50%2093Z%22%2F%3E%3C%2Fsvg%3E"></span><strong>R1xxx10</strong></a>
+      <a class="brand" href="#home" aria-label="R1xxx10, главная"><span class="logo"><img alt="" src="assets/avatar.webp"></span><strong>R1xxx10</strong></a>
       <div class="navlinks">
         <a href="#projects">Проекты</a>
         <a href="#about">Обо мне</a>
@@ -289,7 +311,7 @@ dialog::backdrop { background: #000c; }
         <h1 id="hero-title">R1xxx<span>10</span></h1>
         <p class="intro">Пишу скрипты для хоррор-игр в Roblox.</p>
         <a class="work-link" href="#projects">Смотреть проекты ↓</a>
-        <button id="scene" data-project="LowerRooms">Lower Rooms ↗</button>
+        <div class="reel"><button aria-label="Предыдущий кадр" id="prev">←</button><button id="scene" data-project="LowerRooms">Lower Rooms ↗</button><button aria-label="Следующий кадр" id="next">→</button></div>
       </div>
     </section>
     <div class="wrap content">
@@ -303,11 +325,12 @@ dialog::backdrop { background: #000c; }
         <div class="bio">
           <div>
             <p>Я R1xxx10, скриптер. В своих играх отвечаю за поведение монстров, генерацию комнат и то, как игрок взаимодействует с предметами.</p>
-            <p>Часть работы связана с камерой и звуком. Например, в 1 Day at Scary Home я привязал субтитры к записи на радио. Если игрок прерывает передачу, текст тоже исчезает.</p>
+            <p>Могу предложить идею для хоррора или продумать продолжение уже вышедшей главы. Помогу с лором и предложу механики, которые подойдут именно этой игре.</p>
+            <p>Мне нравится, когда историю можно понять по ходу игры. Например, игрок слышит по радио предупреждение о буре, а дальше сам решает, что успеет сделать до её начала.</p>
           </div>
           <div class="contact"><h3>Связаться со мной</h3>
-            <p>Предпочитаю переписку. Если у вас есть задача, пришлите описание механики и пример того, как она должна работать.</p>
-            <a class="contact-link" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer"><canvas aria-hidden="true"></canvas><span class="orbit"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a7a9be%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23a)%22%20d%3D%22M50%2014Q72%2012%2077%2037L74%2057%2068%2064%2067%2081%2057%2093%2050%2096%2043%2093%2033%2081%2032%2064%2026%2057%2023%2037Q28%2012%2050%2014%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M29%2043Q19%2018%2039%201Q31%2022%2043%2032L38%2038%2032%2035ZM71%2043Q81%2018%2061%201Q69%2022%2057%2032L62%2038%2068%2035Z%22%2F%3E%3Cpath%20fill%3D%22%239292aa%22%20d%3D%22M37%206Q24%2024%2034%2032L40%2033Q30%2024%2037%206M63%206Q76%2024%2066%2032L60%2033Q70%2024%2063%206M32%2054L42%2061%2032%2060%2028%2056ZM68%2054L58%2061%2068%2060%2072%2056Z%22%2F%3E%3Cpath%20fill%3D%22%23080810%22%20d%3D%22M30%2046Q39%2035%2046%2042Q46%2051%2035%2051Q30%2051%2030%2046M70%2046Q61%2035%2054%2042Q54%2051%2065%2051Q70%2051%2070%2046M50%2049L55%2058%2050%2056%2045%2058ZM35%2066Q50%2070%2065%2066L62%2079Q50%2088%2038%2079Z%22%2F%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M26%2045L33%2052%2046%2052%2044%2059%2030%2055ZM74%2045L67%2052%2054%2052%2056%2059%2070%2055ZM36%2064L43%2065%2040%2075ZM64%2064L57%2065%2060%2075ZM44%2066L49%2066%2047%2071ZM56%2066L51%2066%2053%2071ZM41%2083L43%2077%2046%2084ZM59%2083L57%2077%2054%2084ZM46%2089H54L50%2093Z%22%2F%3E%3C%2Fsvg%3E"></span><span class="identity"><b>R1xxx10</b><small>Профиль Discord ↗</small></span></a>
+            <p>Напишите в Discord, что у вас уже есть и с чем нужна помощь. Можно начать с идеи или короткого видео из игры.</p>
+            <a class="contact-link" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer"><canvas aria-hidden="true"></canvas><span class="orbit"><img alt="" src="assets/avatar.webp"></span><span class="identity"><b>R1xxx10</b><small>Профиль Discord ↗</small></span></a>
           </div>
         </div>
       </section>
