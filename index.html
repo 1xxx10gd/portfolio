@@ -1,8 +1,95 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="R1xxx10 — работы в Roblox Studio и Luau."><title>R1xxx10 — Roblox Scripter</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="syntax.css"><script defer src="data.js"></script><script defer src="app.js"></script></head><body>
-<header><nav class="wrap"><a class="brand" href="#home"><span class="logo">R<span>1</span></span><strong>R1xxx10</strong></a><div class="navlinks"><a href="#projects">Работы</a><a href="#code">Luau</a><a href="#about">Обо мне</a></div></nav></header>
-<main id="home"><section class="hero"><div class="hero-image"></div><div class="hero-shade"></div><div class="wrap hero-inner"><div class="hero-title"><p class="role">ROBLOX DEVELOPER / LUAU</p><h1>R1xxx<span>10</span></h1><p class="lead">Игровые системы, механики и скрипты.<br>Работы из моих проектов в Roblox Studio.</p><a class="primary" href="#projects">Смотреть работы</a></div><div class="hero-caption">НИЖНИЕ КОМНАТЫ <span> / </span> PLAYTEST</div></div></section>
-<div class="wrap content"><section id="projects"><div class="section-head"><h2>Работы<span>.</span></h2><p>Roblox Studio</p></div><div id="project-grid" class="project-grid"></div></section>
-<section id="code"><div class="section-head"><h2>Luau<span>.</span></h2><p>Фрагменты исходного кода</p></div><div class="editor"><aside><div class="explorer-title">EXPLORER</div><div id="code-list"></div></aside><div class="editor-main"><div class="editor-toolbar"><div><strong id="filename"></strong><small id="filepath"></small></div><div class="editor-actions"><button id="toggle-original" class="subtle">Оригинал</button><button id="copy-code" class="subtle">Копировать</button></div></div><div class="code-meta" id="code-meta"></div><div id="code-view" class="code-view"></div></div></div></section>
-<section id="about" class="about"><div><h2>Обо мне<span>.</span></h2><p>Занимаюсь разработкой игр в Roblox Studio и изучаю Luau. Работаю над собственными проектами, от небольших механик до систем поведения NPC и клиент-серверного взаимодействия.</p></div><div class="skills"><h3>С чем работаю</h3><span>Luau</span><span>Roblox Studio</span><span>Pathfinding</span><span>RemoteEvents</span><span>UI</span><span>Игровая логика</span></div></section></div></main>
-<footer class="wrap"><span>R1xxx10 / Roblox Scripter</span><a href="#home">В начало</a></footer>
-<dialog id="project-dialog"><div class="dialog-body"><button class="close" id="close-project" aria-label="Закрыть">×</button><div id="project-detail"></div></div></dialog></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="R1xxx10 — работы в Roblox Studio и Luau.">
+  <title>R1xxx10 — Roblox Scripter</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="syntax.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home"><span class="logo">R<span>1</span></span><strong>R1xxx10</strong></a>
+      <div class="navlinks">
+        <a href="#projects">Работы</a>
+        <a href="#code">Luau</a>
+        <a href="#about">Обо мне</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-title">
+          <p class="role">ROBLOX DEVELOPER / LUAU</p>
+          <h1>R1xxx<span>10</span></h1>
+          <p class="lead">Игровые системы, механики и скрипты.<br>Работы из моих проектов в Roblox Studio.</p>
+          <div class="hero-actions">
+            <a class="primary" href="#projects">Смотреть работы</a>
+            <a class="secondary" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-caption">Нижние комнаты</div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <section id="projects">
+        <div class="section-head"><h2>Работы<span>.</span></h2></div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+
+      <section id="code">
+        <div class="section-head"><h2>Luau<span>.</span></h2><p>Примеры кода</p></div>
+        <div class="mobile-code-picker">
+          <label for="code-select">Скрипт</label>
+          <select id="code-select"></select>
+        </div>
+        <div class="editor">
+          <aside>
+            <div class="explorer-title">СКРИПТЫ</div>
+            <div id="code-list"></div>
+          </aside>
+          <div class="editor-main">
+            <div class="editor-toolbar">
+              <div><strong id="filename"></strong><small id="filepath"></small></div>
+              <button id="copy-code" class="subtle">Копировать</button>
+            </div>
+            <div class="code-meta" id="code-meta"></div>
+            <div id="code-view" class="code-view" tabindex="0" aria-label="Фрагмент кода"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div>
+          <h2>Обо мне<span>.</span></h2>
+          <p>Занимаюсь разработкой игр в Roblox Studio и изучаю Luau. Работаю над собственными проектами: от небольших механик до поведения NPC и клиент-серверного взаимодействия.</p>
+          <a class="contact-link" href="https://discord.com/users/1048234654408396870" target="_blank" rel="noopener noreferrer">Связаться в Discord <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="skills">
+          <h3>С чем работаю</h3>
+          <span>Luau</span><span>Roblox Studio</span><span>Pathfinding</span><span>RemoteEvents</span><span>UI</span><span>Игровая логика</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>R1xxx10 / Roblox Scripter</span><a href="#home">В начало ↑</a></footer>
+  <dialog id="project-dialog" aria-labelledby="detail-title">
+    <div class="dialog-body">
+      <div class="dialog-top">
+        <h2 class="detail-title" id="detail-title"></h2>
+        <button class="close" id="close-project" aria-label="Закрыть">×</button>
+      </div>
+      <div id="project-detail"></div>
+    </div>
+  </dialog>
+</body>
+</html>

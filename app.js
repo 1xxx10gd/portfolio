@@ -1,10 +1,156 @@
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let activeCode=null, originalMode=false;
-const dialog=$('#project-dialog');
-$('#project-grid').innerHTML=projects.map(p=>`<article class="project"><img class="project-cover" src="${p.hero}" alt="${esc(p.title)}"><div class="project-content"><p class="genre">${esc(p.genre)}</p><h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="project-button" data-project="${p.id}">Подробнее <span>${p.images.length} кадров</span></button></div></article>`).join('');
-$('#code-list').innerHTML=projects.map(p=>`<div class="code-group">${esc(p.title)}</div>${p.codes.map((c,i)=>`<button class="code-item" data-p="${p.id}" data-i="${i}">${esc(c.name)}</button>`).join('')}`).join('');
-function renderCode(){const c=activeCode; const source=originalMode?c.originalHtml:c.html; $('#toggle-original').textContent=originalMode?'Оформленный':'Оригинал'; $('#code-meta').textContent=c.description+' · '+(originalMode?'исходные строки '+c.start+'–'+c.end:'оформленный фрагмент, логика сохранена'); $('#code-view').innerHTML=source.trimEnd().split('\n').map((line,i)=>`<div class="code-line"><span class="line-num">${originalMode?c.start+i:i+1}</span><span class="code-text">${line||' '}</span></div>`).join('');$('#code-view').scrollTop=0;}
-function showCode(p,i){activeCode=p.codes[i];originalMode=false;$('#filename').textContent=activeCode.name;$('#filepath').textContent=activeCode.path;renderCode();document.querySelectorAll('.code-item').forEach(b=>b.classList.toggle('active',b.dataset.p===p.id&&Number(b.dataset.i)===i));}
-$('#toggle-original').onclick=()=>{originalMode=!originalMode;renderCode()};
-function openProject(p){$('#project-detail').innerHTML=`<h2 class="detail-title">${esc(p.title)}</h2><p class="detail-text">${esc(p.desc)}</p><img id="gallery-main" class="gallery-main" alt=""><p class="gallery-caption" id="gallery-caption"></p><div class="thumbs">${p.images.map((im,i)=>`<button class="thumb" data-img="${i}" aria-label="${esc(im.caption)}"><img src="${im.src}" alt="${esc(im.caption)}" loading="lazy"></button>`).join('')}</div><h3>Связанные исходники</h3><div class="detail-code">${p.codes.map((c,i)=>`<button data-code="${i}">${esc(c.name)}</button>`).join('')}</div>`;function image(i){const im=p.images[i];$('#gallery-main').src=im.src;$('#gallery-main').alt=im.caption;$('#gallery-caption').textContent=im.caption;document.querySelectorAll('.thumb').forEach(b=>b.classList.toggle('active',Number(b.dataset.img)===i))}image(0);document.querySelectorAll('.thumb').forEach(b=>b.onclick=()=>image(Number(b.dataset.img)));document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{showCode(p,Number(b.dataset.code));dialog.close();document.querySelector('#code').scrollIntoView()});dialog.showModal();}
-document.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>openProject(projects.find(p=>p.id===b.dataset.project)));document.querySelectorAll('.code-item').forEach(b=>b.onclick=()=>showCode(projects.find(p=>p.id===b.dataset.p),Number(b.dataset.i)));$('#close-project').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});$('#copy-code').onclick=async()=>{try{await navigator.clipboard.writeText(originalMode?activeCode.original:activeCode.code);$('#copy-code').textContent='Скопировано';setTimeout(()=>$('#copy-code').textContent='Копировать',1300)}catch{$('#copy-code').textContent='Не удалось'}};showCode(projects[0],0);
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[char]));
+
+let activeCode;
+let copyTimer;
+const dialog = $('#project-dialog');
+
+$('#project-grid').innerHTML = projects.map(project => `
+  <article class="project">
+    <img class="project-cover" src="${project.hero}" alt="${esc(project.title)}" loading="lazy">
+    <div class="project-content">
+      <p class="genre">${esc(project.genre)}</p>
+      <h3>${esc(project.title)}</h3>
+      <p class="desc">${esc(project.desc)}</p>
+      <div class="tags">${project.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}</div>
+      <button class="project-button" data-project="${project.id}">Подробнее <span>${project.images.length} кадров</span></button>
+    </div>
+  </article>
+`).join('');
+
+$('#code-list').innerHTML = projects.map(project => `
+  <div class="code-group">${esc(project.title)}</div>
+  ${project.codes.map((code, index) => `<button class="code-item" data-p="${project.id}" data-i="${index}">${esc(code.name)}</button>`).join('')}
+`).join('');
+
+$('#code-select').innerHTML = projects.map(project => `
+  <optgroup label="${esc(project.title)}">
+    ${project.codes.map((code, index) => `<option value="${project.id}:${index}">${esc(code.name)}</option>`).join('')}
+  </optgroup>
+`).join('');
+
+const keywords = new Set('and break continue do else elseif end false for function if in local nil not or repeat return then true until while'.split(' '));
+const builtins = new Set('game workspace script task math string table pcall ipairs pairs next type typeof tostring tonumber Vector2 Vector3 CFrame UDim UDim2 Instance TweenInfo Color3 Enum RaycastParams'.split(' '));
+
+function highlight(line, target) {
+  const pattern = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b[A-Za-z_]\w*\b|(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?|\.{2,3}|==|~=|<=|>=|\+=|-=|[+*/=<>%-]/g;
+  let previous = 0;
+  for (const match of line.matchAll(pattern)) {
+    const value = match[0];
+    target.append(document.createTextNode(line.slice(previous, match.index)));
+    const part = document.createElement('span');
+    if (/^["'`]/.test(value)) part.className = 'syntax-string';
+    else if (keywords.has(value)) part.className = 'syntax-keyword';
+    else if (builtins.has(value)) part.className = 'syntax-builtin';
+    else if (/^(?:\d|\.\d)/.test(value)) part.className = 'syntax-number';
+    else if (/^[-+*/=<>~%.]/.test(value)) part.className = 'syntax-operator';
+    else if (/^\s*\(/.test(line.slice(match.index + value.length))) part.className = 'syntax-function';
+    part.textContent = value;
+    target.append(part);
+    previous = match.index + value.length;
+  }
+  target.append(document.createTextNode(line.slice(previous)));
+}
+
+function renderCode() {
+  const view = $('#code-view');
+  const fragment = document.createDocumentFragment();
+  activeCode.code.trimEnd().split('\n').forEach((line, i) => {
+    const row = document.createElement('div');
+    row.className = 'code-line';
+    const number = document.createElement('span');
+    number.className = 'line-num';
+    number.textContent = String(i + 1);
+    number.setAttribute('aria-hidden', 'true');
+    const source = document.createElement('span');
+    source.className = 'code-text';
+    highlight(line, source);
+    row.append(number, source);
+    fragment.append(row);
+  });
+  view.replaceChildren(fragment);
+  view.scrollTop = 0;
+  view.scrollLeft = 0;
+  $('#code-meta').textContent = activeCode.description;
+}
+
+function showCode(project, index) {
+  activeCode = project.codes[index];
+  $('#filename').textContent = activeCode.name;
+  $('#filepath').textContent = activeCode.path;
+  $('#code-select').value = `${project.id}:${index}`;
+  $('#copy-code').textContent = 'Копировать';
+  renderCode();
+  document.querySelectorAll('.code-item').forEach(button => {
+    const selected = button.dataset.p === project.id && Number(button.dataset.i) === index;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-current', selected ? 'true' : 'false');
+  });
+}
+
+function openProject(project) {
+  $('#detail-title').textContent = project.title;
+  $('#project-detail').innerHTML = `
+    <p class="detail-text">${esc(project.desc)}</p>
+    <img id="gallery-main" class="gallery-main" alt="">
+    <p class="gallery-caption" id="gallery-caption"></p>
+    <div class="thumbs">${project.images.map((image, i) => `
+      <button class="thumb" data-img="${i}" aria-label="${esc(image.caption)}">
+        <img src="${image.src}" alt="${esc(image.caption)}" loading="lazy">
+      </button>
+    `).join('')}</div>
+    <h3>Примеры кода</h3>
+    <div class="detail-code">${project.codes.map((code, i) => `<button data-code="${i}">${esc(code.name)}</button>`).join('')}</div>
+  `;
+  function showImage(i) {
+    const image = project.images[i];
+    $('#gallery-main').src = image.src;
+    $('#gallery-main').alt = image.caption;
+    $('#gallery-caption').textContent = image.caption;
+    document.querySelectorAll('.thumb').forEach(button => {
+      button.classList.toggle('active', Number(button.dataset.img) === i);
+    });
+  }
+  showImage(0);
+  document.querySelectorAll('.thumb').forEach(button => {
+    button.onclick = () => showImage(Number(button.dataset.img));
+  });
+  document.querySelectorAll('[data-code]').forEach(button => {
+    button.onclick = () => {
+      showCode(project, Number(button.dataset.code));
+      dialog.close();
+      $('#code').scrollIntoView();
+    };
+  });
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+document.querySelectorAll('[data-project]').forEach(button => {
+  button.onclick = () => openProject(projects.find(project => project.id === button.dataset.project));
+});
+document.querySelectorAll('.code-item').forEach(button => {
+  button.onclick = () => showCode(projects.find(project => project.id === button.dataset.p), Number(button.dataset.i));
+});
+$('#code-select').onchange = event => {
+  const [id, index] = event.target.value.split(':');
+  showCode(projects.find(project => project.id === id), Number(index));
+};
+$('#close-project').onclick = () => dialog.close();
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+$('#copy-code').onclick = async () => {
+  const button = $('#copy-code');
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(activeCode.code);
+    button.textContent = 'Скопировано';
+  } catch {
+    button.textContent = 'Не удалось';
+  }
+  copyTimer = setTimeout(() => { button.textContent = 'Копировать'; }, 1400);
+};
+showCode(projects[0], 0);
