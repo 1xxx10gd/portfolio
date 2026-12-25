@@ -290,6 +290,8 @@ dialog::backdrop { background: #000c; }
 </style>
   <script defer src="data.js?v=8"></script>
   <script defer src="app.js?v=8"></script>
+  <link rel="stylesheet" href="analytics.css">
+  <script defer src="analytics.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -358,7 +360,7 @@ dialog::backdrop { background: #000c; }
       </section>
     </div>
   </main>
-  <footer class="wrap"><span>R1xxx10</span><a href="#home">В начало ↑</a></footer>
+  <footer class="wrap"><span>R1xxx10</span><a href="privacy.html">Конфиденциальность</a><button type="button" id="analytics-settings">Настройки cookies</button><a href="#home">В начало ↑</a></footer>
   <dialog id="project-dialog" aria-labelledby="detail-title">
     <div class="dialog-body">
       <div class="dialog-top">
@@ -368,5 +370,10 @@ dialog::backdrop { background: #000c; }
       <div id="project-detail"></div>
     </div>
   </dialog>
+  <aside id="analytics-banner" hidden aria-label="Настройки аналитики">
+    <strong>Статистика посещений</strong>
+    <p>С вашего согласия сайт использует Google Analytics для подсчёта посещений и кликов. <a href="privacy.html">Подробнее</a>.</p>
+    <div><button type="button" id="analytics-reject">Отклонить</button><button type="button" id="analytics-accept">Принять</button></div>
+  </aside>
 </body>
 </html>
