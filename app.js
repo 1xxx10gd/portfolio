@@ -173,74 +173,48 @@ $('#next').onclick = () => switchShot(1);
 
 function matrix() {
   const bg = $('#matrix-bg');
-  const ctx = bg && bg.getContext('2d');
-  if (!ctx) {
+  if (!bg) {
     return;
   }
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const chars = '01010101ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz{}[]+=<>;:';
-  let w, h, size, cols, frame = 0, last = 0;
   const rand = (min, max) => min + Math.random() * (max - min);
   const char = () => chars[Math.floor(Math.random() * chars.length)];
-  function drop(x, first) {
-    const len = Math.floor(rand(9, 24));
-    return {x, y: first ? rand(-h, h) : rand(-h * .55, -size), len, speed: rand(32, 75), chars: Array.from({length: len}, char), green: Math.random() > .38};
-  }
-  function resize() {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    size = w <= 760 ? 15 : 17;
-    const px = Math.min(window.devicePixelRatio || 1, 1.5);
-    bg.width = Math.round(w * px);
-    bg.height = Math.round(h * px);
-    ctx.setTransform(px, 0, 0, px, 0, 0);
-    ctx.font = size + 'px Consolas, monospace';
-    ctx.textAlign = 'center';
-    cols = Array.from({length: Math.ceil(w / (size * 1.55))}, (_, i) => drop((i + .5) * size * 1.55, true));
-    draw(0);
-  }
-  function draw(dt) {
-    ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < cols.length; i++) {
-      let col = cols[i];
-      col.y += col.speed * dt;
-      if (col.y - col.len * size > h) {
-        col = cols[i] = drop(col.x, false);
-      }
-      if (dt && Math.random() < .18) {
-        col.chars[Math.floor(Math.random() * col.len)] = char();
-      }
-      for (let j = 0; j < col.len; j++) {
-        const y = col.y - j * size;
-        if (y < -size || y > h + size) {
-          continue;
-        }
-        const alpha = j === 0 ? .50 : .32 * Math.pow(1 - j / col.len, 1.4);
-        const rgb = j === 0 ? '197,255,221' : col.green ? '91,244,154' : '90,219,255';
-        ctx.fillStyle = 'rgba(' + rgb + ',' + alpha + ')';
-        ctx.fillText(col.chars[j], col.x, y);
-      }
+  let count = 0;
+  let timer;
+  function build() {
+    const w = window.innerWidth;
+    const n = Math.min(w <= 760 ? 18 : 46, Math.max(9, Math.round(w / 31)));
+    if (n === count) {
+      return;
     }
-  }
-  function tick(t) {
-    if (!last || t - last >= 42) {
-      draw(last ? Math.min((t - last) / 1000, .1) : 0);
-      last = t;
+    count = n;
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const col = document.createElement('span');
+      const len = Math.floor(rand(9, 23));
+      const time = rand(15, 30);
+      const green = Math.random() > .38;
+      col.className = 'rain-col';
+      col.textContent = Array.from({length: len}, char).join('\n');
+      col.style.left = ((i + rand(.15, .85)) / n * 100) + '%';
+      col.style.setProperty('--speed', time + 's');
+      col.style.setProperty('--delay', -rand(0, time) + 's');
+      col.style.setProperty('--rest', rand(-15, 80) + 'vh');
+      col.style.setProperty('--tail', green ? '#5bf49a4d' : '#5adbff4d');
+      col.style.setProperty('--head', green ? '#c5ffdd89' : '#c5f8ff89');
+      fragment.append(col);
     }
-    frame = requestAnimationFrame(tick);
+    bg.replaceChildren(fragment);
   }
   function sync() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    last = 0;
-    if (!document.hidden && !reduce.matches) {
-      frame = requestAnimationFrame(tick);
-    }
+    document.body.classList.toggle('effects-paused', document.hidden);
   }
-  resize();
+  build();
   sync();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(build, 120);
+  }, {passive: true});
   document.addEventListener('visibilitychange', sync);
-  reduce.addEventListener('change', sync);
 }
 matrix();
