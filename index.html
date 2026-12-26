@@ -296,13 +296,81 @@ dialog::backdrop { background: #000c; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+body { isolation: isolate; }
+.space-blocks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.float-block {
+  --glow: #62ddff;
+  --size: 48px;
+  --dur: 18s;
+  --delay: 0s;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: perspective(650px) rotateX(-24deg) rotateY(34deg) rotateZ(-7deg);
+  animation: block-float var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+.float-block i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--glow) 65%, transparent);
+  background: color-mix(in srgb, var(--glow) 13%, #0b111c);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--glow) 25%, transparent), inset 0 0 12px color-mix(in srgb, var(--glow) 12%, transparent);
+}
+.float-block i:nth-child(1) { transform: translateZ(calc(var(--size) / 2)); }
+.float-block i:nth-child(2) { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.float-block i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.float-block:nth-child(1) { --x: 4%; --y: 17%; --size: 46px; --dur: 17s; --delay: -2s; }
+.float-block:nth-child(2) { --x: 31%; --y: 9%; --size: 24px; --glow: #81e5aa; --dur: 21s; --delay: -6s; }
+.float-block:nth-child(3) { --x: 48%; --y: 34%; --size: 67px; --glow: #ffad67; --dur: 23s; --delay: -13s; }
+.float-block:nth-child(4) { --x: 89%; --y: 18%; --size: 37px; --dur: 20s; --delay: -11s; }
+.float-block:nth-child(5) { --x: 12%; --y: 64%; --size: 30px; --glow: #81e5aa; --dur: 16s; --delay: -7s; }
+.float-block:nth-child(6) { --x: 66%; --y: 73%; --size: 33px; --glow: #ffad67; --dur: 22s; --delay: -4s; }
+.float-block:nth-child(7) { --x: 94%; --y: 65%; --size: 63px; --glow: #81e5aa; --dur: 24s; --delay: -14s; }
+.float-block:nth-child(8) { --x: 37%; --y: 85%; --size: 27px; --dur: 19s; --delay: -9s; }
+.float-block:nth-child(9) { --x: 81%; --y: 44%; --size: 22px; --glow: #ffad67; --dur: 16s; --delay: -10s; }
+.float-block:nth-child(10) { --x: -1%; --y: 88%; --size: 62px; --dur: 26s; --delay: -18s; }
+@keyframes block-float {
+  0% { transform: perspective(650px) translate3d(-9px, 16px, 0) rotateX(-25deg) rotateY(24deg) rotateZ(-10deg); }
+  100% { transform: perspective(650px) translate3d(22px, -38px, 0) rotateX(-13deg) rotateY(48deg) rotateZ(9deg); }
+}
+.cover { background: radial-gradient(ellipse at 82% 28%, #14303e80, transparent 53%), #090d1255; }
+@media (max-width: 760px) {
+  .float-block:nth-child(2n) { display: none; }
+  .float-block:nth-child(3) { --size: 38px; --x: 80%; --y: 25%; }
+  .float-block:nth-child(7) { --size: 36px; --x: 91%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-block { animation: none; }
+}
 </style>
-  <script defer src="data.js?v=9"></script>
+  <script defer src="data.js?v=10"></script>
   <script defer src="app.js?v=9"></script>
   <link rel="stylesheet" href="analytics.css?v=2">
   <script defer src="analytics.js"></script>
 </head>
 <body>
+  <div class="space-blocks" aria-hidden="true">
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+    <div class="float-block"><i></i><i></i><i></i></div>
+  </div>
   <header class="site-header">
     <nav class="wrap" aria-label="Основная навигация">
       <a class="brand" href="#home" aria-label="R1xxx10, главная"><span class="logo"><img alt="" src="assets/avatar.webp"></span><strong>R1xxx10</strong></a>
