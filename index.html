@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Портфолио R1xxx10. Разработка игровых систем и скриптов для Roblox Studio на Luau.">
-  <meta name="theme-color" content="#090c10">
+  <meta name="theme-color" content="#142e41">
   <title>R1xxx10 — Портфолио разработчика Roblox</title>
   <style>
 :root {
   color-scheme: dark;
-  --bg: #090c10;
-  --panel: #10161c;
-  --line: #293640;
+  --bg: #142e41;
+  --panel: #172a37;
+  --line: #3a5666;
   --text: #edf2f4;
-  --muted: #a4b2bc;
+  --muted: #c3d1db;
   --accent: #62ddff;
   --orange: #ffad67;
   --green: #81e5aa;
@@ -42,7 +42,7 @@ img { max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #090c10f2;
+  background: #102536ed;
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
@@ -202,12 +202,12 @@ nav { height: 70px; display: flex; align-items: center; justify-content: space-b
 .subtle { border: 1px solid #39505e; background: #202e38; padding: 7px 12px; font-size: 13px; border-radius: 3px; white-space: nowrap; }
 .subtle:hover { border-color: var(--accent); }
 .code-meta { font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); padding: 10px 17px; }
-.code-view { height: 500px; overflow: auto; padding: 12px 0; font: 14px/1.65 var(--mono); tab-size: 4; }
+.code-view { height: 500px; overflow: auto; padding: 5px 0; font: 14px/1.45 var(--mono); tab-size: 3; }
 .code-line { display: flex; min-width: max-content; white-space: pre; }
 .code-line:hover { background: #172027; }
-.line-num { flex-shrink: 0; width: 47px; padding-right: 15px; text-align: right; color: #80939f; user-select: none; position: sticky; left: 0; background: #0e1419; }
+.line-num { flex-shrink: 0; width: 39px; padding-right: 10px; text-align: right; color: #80939f; user-select: none; position: sticky; left: 0; background: #0e1419; }
 .code-line:hover .line-num { background: #172027; }
-.code-text { min-height: 1.65em; color: #dce5eb; padding-right: 20px; }
+.code-text { min-height: 1.45em; color: #dce5eb; padding-right: 13px; }
 .syntax-keyword { color: #d7a2ef; }
 .syntax-string { color: #b7dc9b; }
 .syntax-number { color: #ffbf8f; }
@@ -297,6 +297,7 @@ dialog::backdrop { background: #000c; }
   *, *::before, *::after { transition: none !important; }
 }
 
+
 body { isolation: isolate; }
 .space-blocks {
   position: fixed;
@@ -304,11 +305,18 @@ body { isolation: isolate; }
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 22%, #1b5360 0, transparent 56%),
+    radial-gradient(ellipse at 90% 20%, #32446b 0, transparent 58%),
+    radial-gradient(ellipse at 95% 96%, #24554c 0, transparent 60%),
+    linear-gradient(135deg, #162e41, #142837 55%, #193c48);
 }
+#matrix-bg, .cube-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+#matrix-bg { display: block; opacity: .86; }
 .float-block {
-  --glow: #62ddff;
-  --size: 48px;
-  --dur: 18s;
+  --glow: #5de8ff;
+  --size: 52px;
+  --dur: 21s;
   --delay: 0s;
   position: absolute;
   left: var(--x);
@@ -316,60 +324,81 @@ body { isolation: isolate; }
   width: var(--size);
   height: var(--size);
   transform-style: preserve-3d;
-  transform: perspective(650px) rotateX(-24deg) rotateY(34deg) rotateZ(-7deg);
-  animation: block-float var(--dur) ease-in-out var(--delay) infinite alternate;
+  transform: perspective(850px) rotateX(-23deg) rotateY(34deg) rotateZ(-8deg);
+  animation: block-float var(--dur) linear var(--delay) infinite;
 }
 .float-block i {
   position: absolute;
   inset: 0;
-  border: 1px solid color-mix(in srgb, var(--glow) 65%, transparent);
-  background: color-mix(in srgb, var(--glow) 13%, #0b111c);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--glow) 25%, transparent), inset 0 0 12px color-mix(in srgb, var(--glow) 12%, transparent);
+  border: 1.5px solid var(--glow);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glow) 34%, #193747), color-mix(in srgb, var(--glow) 7%, #142331) 78%);
+  box-shadow: inset 0 0 16px color-mix(in srgb, var(--glow) 23%, transparent), 0 0 8px color-mix(in srgb, var(--glow) 48%, transparent);
+  backface-visibility: hidden;
 }
-.float-block i:nth-child(1) { transform: translateZ(calc(var(--size) / 2)); }
-.float-block i:nth-child(2) { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
-.float-block i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
-.float-block:nth-child(1) { --x: 4%; --y: 17%; --size: 46px; --dur: 17s; --delay: -2s; }
-.float-block:nth-child(2) { --x: 31%; --y: 9%; --size: 24px; --glow: #81e5aa; --dur: 21s; --delay: -6s; }
-.float-block:nth-child(3) { --x: 48%; --y: 34%; --size: 67px; --glow: #ffad67; --dur: 23s; --delay: -13s; }
-.float-block:nth-child(4) { --x: 89%; --y: 18%; --size: 37px; --dur: 20s; --delay: -11s; }
-.float-block:nth-child(5) { --x: 12%; --y: 64%; --size: 30px; --glow: #81e5aa; --dur: 16s; --delay: -7s; }
-.float-block:nth-child(6) { --x: 66%; --y: 73%; --size: 33px; --glow: #ffad67; --dur: 22s; --delay: -4s; }
-.float-block:nth-child(7) { --x: 94%; --y: 65%; --size: 63px; --glow: #81e5aa; --dur: 24s; --delay: -14s; }
-.float-block:nth-child(8) { --x: 37%; --y: 85%; --size: 27px; --dur: 19s; --delay: -9s; }
-.float-block:nth-child(9) { --x: 81%; --y: 44%; --size: 22px; --glow: #ffad67; --dur: 16s; --delay: -10s; }
-.float-block:nth-child(10) { --x: -1%; --y: 88%; --size: 62px; --dur: 26s; --delay: -18s; }
+.float-block i::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--glow) 12%, transparent), transparent 58%);
+}
+.float-block i:nth-child(1) { transform: translateZ(calc(var(--size)/2)); }
+.float-block i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--size)/2)); }
+.float-block i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--size)/2)); }
+.float-block i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--size)/2)); }
+.float-block i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--size)/2)); }
+.float-block i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--size)/2)); }
+.float-block:nth-child(1) { --x: 2%; --y: 15%; --size: 57px; --dur: 29s; --delay: -2s; }
+.float-block:nth-child(2) { --x: 33%; --y: 10%; --size: 34px; --glow: #8dffbd; --dur: 33s; --delay: -8s; }
+.float-block:nth-child(3) { --x: 48%; --y: 37%; --size: 68px; --glow: #ffb668; --dur: 35s; --delay: -17s; }
+.float-block:nth-child(4) { --x: 87%; --y: 15%; --size: 45px; --dur: 28s; --delay: -11s; }
+.float-block:nth-child(5) { --x: 10%; --y: 69%; --size: 40px; --glow: #8dffbd; --dur: 25s; --delay: -7s; }
+.float-block:nth-child(6) { --x: 66%; --y: 76%; --size: 32px; --glow: #ffb668; --dur: 29s; --delay: -13s; }
+.float-block:nth-child(7) { --x: 93%; --y: 66%; --size: 76px; --glow: #8dffbd; --dur: 39s; --delay: -14s; }
+.float-block:nth-child(8) { --x: 36%; --y: 88%; --size: 28px; --dur: 28s; --delay: -9s; }
+.float-block:nth-child(9) { --x: 80%; --y: 45%; --size: 25px; --glow: #ffb668; --dur: 26s; --delay: -10s; }
+.float-block:nth-child(10) { --x: -1%; --y: 89%; --size: 66px; --dur: 37s; --delay: -20s; }
 @keyframes block-float {
-  0% { transform: perspective(650px) translate3d(-9px, 16px, 0) rotateX(-25deg) rotateY(24deg) rotateZ(-10deg); }
-  100% { transform: perspective(650px) translate3d(22px, -38px, 0) rotateX(-13deg) rotateY(48deg) rotateZ(9deg); }
+  0% { transform: perspective(850px) translate3d(-12px, 8px, 0) rotateX(-23deg) rotateY(34deg) rotateZ(-8deg); }
+  25% { transform: perspective(850px) translate3d(8px, -24px, 0) rotateX(-18deg) rotateY(124deg) rotateZ(5deg); }
+  50% { transform: perspective(850px) translate3d(22px, 2px, 0) rotateX(-28deg) rotateY(214deg) rotateZ(12deg); }
+  75% { transform: perspective(850px) translate3d(5px, 35px, 0) rotateX(-14deg) rotateY(304deg) rotateZ(1deg); }
+  100% { transform: perspective(850px) translate3d(-12px, 8px, 0) rotateX(-23deg) rotateY(394deg) rotateZ(-8deg); }
 }
-.cover { background: radial-gradient(ellipse at 82% 28%, #14303e80, transparent 53%), #090d1255; }
+.cover { background: linear-gradient(90deg, #10263766, #10263724 60%, #10263733); }
+.cover::before { background-image: linear-gradient(#a9eaff13 1px, transparent 1px), linear-gradient(90deg, #a9eaff13 1px, transparent 1px); }
+.bio { background: #102638aa; border: 1px solid #6fc1d82b; padding: 24px; }
+.bio p, .intro { text-shadow: 0 1px 5px #0e2534; }
 @media (max-width: 760px) {
   .float-block:nth-child(2n) { display: none; }
-  .float-block:nth-child(3) { --size: 38px; --x: 80%; --y: 25%; }
-  .float-block:nth-child(7) { --size: 36px; --x: 91%; }
+  .float-block:nth-child(3) { --size: 40px; --x: 78%; --y: 26%; }
+  .float-block:nth-child(7) { --size: 38px; --x: 91%; }
+  .bio { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .float-block { animation: none; }
 }
 </style>
-  <script defer src="data.js?v=10"></script>
-  <script defer src="app.js?v=9"></script>
+  <script defer src="data.js?v=11"></script>
+  <script defer src="app.js?v=11"></script>
   <link rel="stylesheet" href="analytics.css?v=2">
   <script defer src="analytics.js"></script>
 </head>
 <body>
   <div class="space-blocks" aria-hidden="true">
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
-    <div class="float-block"><i></i><i></i><i></i></div>
+    <canvas id="matrix-bg"></canvas>
+    <div class="cube-field">
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="float-block"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
   </div>
   <header class="site-header">
     <nav class="wrap" aria-label="Основная навигация">
