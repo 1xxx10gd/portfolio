@@ -8,8 +8,8 @@ let copyTimer;
 const dialog = $('#project-dialog');
 
 $('#project-grid').innerHTML = projects.map(project => `
-  <article class="project">
-    <button class="still" data-project="${project.id}" aria-label="Открыть галерею — ${esc(project.title)}"><img class="project-cover" src="${project.hero}" alt="" loading="lazy"></button>
+  <article class="project" data-project-id="${project.id}">
+    <button class="still" data-project="${project.id}" aria-label="Открыть галерею — ${esc(project.title)}"><img class="project-cover" src="${project.hero}" alt="Кадр из ${esc(project.title)}" loading="lazy"></button>
     <div class="project-content">
       <h3>${esc(project.title)}</h3>
       <p class="desc">${esc(project.desc)}</p>
@@ -153,60 +153,20 @@ $('#copy-code').onclick = async () => {
 };
 showCode(projects[0], 0);
 
-function animateProfile(card) {
-  const canvas = card.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let target = 0, offset = 0, visible = false, frame;
-  function paint(time) {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    const scale = Math.min(devicePixelRatio, 2);
-    if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(h * scale)) {
-      canvas.width = Math.round(w * scale);
-      canvas.height = Math.round(h * scale);
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    }
-    ctx.clearRect(0, 0, w, h);
-    const t = time / 1150;
-    offset += (target - offset) * .075;
-    ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 32; i++) {
-      const k = i / 31;
-      ctx.beginPath();
-      ctx.moveTo(-5, h * (.55 + .5*k) + 10*Math.sin(t));
-      ctx.bezierCurveTo(w*.37, h*(1.55-k*.45)+offset, w*.76, h*(.75+k*.63)+38*Math.sin(t+k)+offset, w+3, h*(k*.63-.15)+24*Math.cos(t*.8));
-      ctx.strokeStyle = i%9 === 0 ? 'rgba(110,220,255,.55)' : 'rgba(85,65,215,.15)';
-      ctx.lineWidth = i%9 === 0 ? 1.3 : 2;
-      ctx.stroke();
-    }
-    if (visible && !reduced.matches) frame = requestAnimationFrame(paint);
-  }
-  function refresh() {
-    cancelAnimationFrame(frame);
-    if (visible) paint(0);
-  }
-  card.addEventListener('pointermove', e => {
-    target = (e.clientY - card.getBoundingClientRect().top - card.clientHeight/2)*.85;
-  });
-  card.addEventListener('pointerleave', () => target = 0);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(card);
-  reduced.addEventListener('change', refresh);
-  window.addEventListener('resize', refresh);
-}
-if (typeof window !== 'undefined') animateProfile($('.contact-link'));
-
 const shots = [projects[1], projects[2], projects[0]];
+const colors = {LowerRooms: '#62ddff', LightInRoom: '#81e5aa', OneDayAtScaryHome: '#ffad67'};
 let shot = 0;
 function switchShot(direction) {
   shot = (shot + direction + shots.length) % shots.length;
   const project = shots[shot];
-  const cover = $('.cover');
-  cover.style.setProperty('--shot', 'url("' + project.hero + '")');
+  const img = $('#scene-shot');
+  img.src = project.hero;
+  img.alt = 'Кадр из ' + project.title;
+  $('#showcase').style.setProperty('--signal', colors[project.id]);
+  $('#scene-image').dataset.project = project.id;
+  $('#scene-image').setAttribute('aria-label', 'Галерея ' + project.title);
   $('#scene').dataset.project = project.id;
   $('#scene').textContent = project.title + ' ↗';
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    cover.animate([{opacity: .65}, {opacity: 1}], {duration: 310});
-  }
 }
 $('#prev').onclick = () => switchShot(-1);
 $('#next').onclick = () => switchShot(1);
